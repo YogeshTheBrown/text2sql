@@ -3,7 +3,7 @@ from src.ingestion.preprocesser import build_table_document, group_by_table
 from pathlib import Path
 import json
 
-def chunk_schema():
+def chunk_document():
     """
     Fully preprocesses schema into RAG-ready documents.
     Steps:
@@ -20,7 +20,7 @@ def chunk_schema():
         chunks.append(doc)
     
     root = Path(__file__).resolve().parents[2]
-    output_path = root/"data"/"processed"/"schema_docs.js"
+    output_path = root/"data"/"processed"/"schema_docs.json"
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     with open(output_path, "w") as f:
@@ -29,5 +29,5 @@ def chunk_schema():
     return chunks
 
 if __name__ == "__main__":
-    chunks = chunk_schema()
+    chunks = chunk_document()
     print("Generated Chunks:", len(chunks))

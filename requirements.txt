@@ -1,4 +1,5 @@
 openai
 numpy
 faiss-cpu
-
+ollama
+sentence_transformers
