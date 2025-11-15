@@ -48,6 +48,7 @@ class VectorStore:
             self.metadata = json.load(f)
         
         print("Vector Store loaded.")
+        return True
     
     def get_chunk(self, idx):
         return self.metadata[str(idx)]
