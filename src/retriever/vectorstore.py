@@ -40,6 +40,9 @@ class VectorStore:
         print("Vector Store built and saved.")
     
     def load(self):
+        if not self.index_path.exists() or not self.metadata_path.exists():
+            print("Index not found, building new Vector Store")
+            return False
         self.index = faiss.read_index(str(self.index_path))
         with open(self.metadata_path) as f:
             self.metadata = json.load(f)

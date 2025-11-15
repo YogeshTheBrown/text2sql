@@ -1,4 +1,5 @@
 import ollama
+import os
 
 class LLMClient:
     """
@@ -6,6 +7,7 @@ class LLMClient:
     """
     def __init__(self, model = "qwen3:8b"):
         self.model = model
+        os.environ["OLLAMA_HOST"] = "http://10.20.13.216:11434"
     
     def complete(self, system_prompt, user_prompt, temperature = 0.0):
         messages = [

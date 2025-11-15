@@ -17,7 +17,15 @@ class RAGPipeline:
         self.top_k = top_k
 
         self.vectorstore = VectorStore()
-        self.vectorstore.load()
+        loaded = self.vectorstore.load()
+
+        if not loaded:
+            from src.retriever.chunking import chunk_document
+
+            chunks = chunk_document()
+
+            self.vectorstore.build(chunks)
+            self.vectorstore.load()
 
         self.retriever = Retriever(self.vectorstore)
 
